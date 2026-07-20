@@ -19,5 +19,10 @@ class Settings(BaseSettings):
         extra="ignore",
     )
 
+    google_cloud_project: str
+    google_cloud_location: str = "asia-south1"
+
+    gemini_model: str = "gemini-2.5-flash"
+
 
 settings = Settings()
