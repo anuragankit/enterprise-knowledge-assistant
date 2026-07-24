@@ -23,6 +23,7 @@ class Settings(BaseSettings):
     google_cloud_location: str = "asia-south1"
 
     gemini_model: str = "gemini-2.5-flash"
+    embedding_model: str = "gemini-embedding-001"
 
 
 settings = Settings()

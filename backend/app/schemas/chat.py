@@ -2,13 +2,10 @@ from pydantic import BaseModel, Field
 
 
 class ChatRequest(BaseModel):
-    message: str = Field(
-        ...,
-        min_length=1,
-        max_length=5000,
-        description="User message",
-    )
+    message: str = Field(..., examples=["What technical skills does Ankit have?"])
 
 
 class ChatResponse(BaseModel):
-    response: str
+    answer: str
+    sources: list[str]
+    retrieved_chunks: int
