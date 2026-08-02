@@ -21,7 +21,7 @@ class RetrievalService:
         results = self.vector_store.search(
             embedding=embedding,
             k=k,
-            threshold=1.2,
+            threshold=1000,
         )
 
         print("\n📚 Retrieved Chunks\n")

@@ -73,8 +73,8 @@ class VectorStore:
             if idx == -1:
                 continue
 
-            if distance > threshold:
-                continue
+            # if distance > threshold:
+            #     continue
 
             if idx < len(self.metadata):
                 item = self.metadata[idx].copy()

@@ -2,7 +2,7 @@ from pydantic import BaseModel, Field
 
 
 class ChatRequest(BaseModel):
-    message: str = Field(..., examples=["What technical skills does Ankit have?"])
+    message: str = Field(..., examples=[""])
 
 
 class ChatResponse(BaseModel):
