@@ -1,10 +1,17 @@
+import os
+
 from mcp import ClientSession
 from mcp.client.streamable_http import streamable_http_client
 
 
 class MCPClient:
     async def search_knowledge(self, query: str):
-        async with streamable_http_client("http://127.0.0.1:8000/mcp") as (
+        port = os.getenv("PORT", "8000")
+        url = f"http://127.0.0.1:{port}/mcp"
+
+        print(f"Connecting to MCP: {url}")
+
+        async with streamable_http_client(url) as (
             read_stream,
             write_stream,
             _,

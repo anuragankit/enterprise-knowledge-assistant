@@ -38,12 +38,6 @@ async def upload_document(file: UploadFile = File(...)):
         chunks=chunks,
     )
 
-    return UploadResponse(
-        filename=file.filename,
-        chunks=len(chunks),
-        message="Document uploaded successfully.",
-    )
-
     print(
         f"""
     📄 Uploaded:
@@ -58,3 +52,22 @@ async def upload_document(file: UploadFile = File(...)):
     ✅ Indexed Successfully
     """
     )
+
+    return UploadResponse(
+        filename=file.filename,
+        chunks=len(chunks),
+        message="Document uploaded successfully.",
+    )
+
+
+@router.get("/")
+async def get_documents():
+    vector_store = VectorStore()
+
+    documents = list(
+        dict.fromkeys(
+            item["document"] for item in vector_store.metadata if "document" in item
+        )
+    )
+
+    return documents
